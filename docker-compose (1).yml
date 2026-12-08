@@ -1,0 +1,24 @@
+# VPS deployment with automatic HTTPS (Caddy). Edit Caddyfile: replace example.com with your domain.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      HTTPS: "true"
+      TRUSTED_PROXIES: "1"
+    volumes:
+      - fxa_data:/data          # <- persistent: database + uploaded files live here, not in Git
+    expose: ["8000"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+volumes:
+  fxa_data:
+  caddy_data:

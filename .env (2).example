@@ -1,0 +1,46 @@
+# ---- Copy to .env (local) or set these in your host's dashboard. NEVER commit .env ----
+
+# Where the database, uploads and secret key live. MUST be a persistent volume in production.
+DATA_DIR=./data
+
+# Session signing key. Generate: python -c "import secrets; print(secrets.token_hex(32))"
+# If empty, one is generated once and saved in DATA_DIR/secret_key
+SECRET_KEY=
+
+# First admin (only used when NO admin exists yet). Remove these two lines after first start.
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+
+# Admin panel URL path (https://yoursite/<ADMIN_PATH>). Change it to something non-obvious.
+ADMIN_PATH=admin
+
+# Set true when the site is served over HTTPS (it should be) -> Secure cookies + HSTS
+HTTPS=false
+# Number of reverse proxies in front of the app (Caddy/Nginx/Render/Railway = 1)
+TRUSTED_PROXIES=1
+
+# ---- Upload limits ----
+# Hard ceiling in MB (admin can lower it in Settings, never raise it above this)
+MAX_UPLOAD_HARD_MB=1024
+# Optional overrides of allowed extensions (comma separated, no dots)
+# TOOLS_EXTENSIONS=zip,rar,7z,tar,gz,tgz,py,sh,txt,json,exe,msi,jar,deb
+# APK_EXTENSIONS=apk,xapk,apks
+# VIDEO_EXTENSIONS=mp4,webm,mkv,mov,m4v,avi
+# PICTURE_EXTENSIONS=jpg,jpeg,png,webp,gif,bmp
+# OTHER_EXTENSIONS=pdf,zip,rar,7z,txt,csv,doc,docx,xls,xlsx,ppt,pptx,mp3,tar,gz
+
+# ---- Malware scanning (optional but recommended) ----
+# Command run on every upload. {path} is replaced with the temp file path.
+# Exit code 0 = clean, 1 = infected (upload rejected), other = scan error.
+# SCAN_COMMAND=clamscan --no-summary {path}
+# true = reject uploads when the scanner errors/unavailable
+SCAN_REQUIRED=false
+
+# ---- File storage: local (persistent disk) or s3 (any S3-compatible object storage) ----
+STORAGE_BACKEND=local
+# S3_BUCKET=
+# S3_REGION=auto
+# S3_ENDPOINT_URL=          # e.g. https://<account>.r2.cloudflarestorage.com  (leave empty for AWS)
+# S3_ACCESS_KEY_ID=
+# S3_SECRET_ACCESS_KEY=
+# S3_PREFIX=fxa/

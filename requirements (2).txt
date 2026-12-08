@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+gunicorn>=22.0
+Pillow>=10.3
+python-dotenv>=1.0
+# Only used when STORAGE_BACKEND=s3 (imported lazily)
+boto3>=1.34

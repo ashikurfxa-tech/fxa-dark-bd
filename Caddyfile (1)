@@ -1,0 +1,9 @@
+example.com {
+    encode zstd gzip
+    request_body {
+        max_size 1100MB
+    }
+    reverse_proxy app:8000 {
+        flush_interval -1
+    }
+}
