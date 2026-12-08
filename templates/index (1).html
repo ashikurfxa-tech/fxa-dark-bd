@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import file_item with context %}
+{% block content %}
+<section class="hero">
+  <div class="hero-img">
+    <img src="{{ url_for('profile_image') }}?v={{ site.profile_version }}" alt="{{ site.site_name }} team" width="360" height="360" fetchpriority="high">
+  </div>
+  <div class="hero-copy">
+    <p class="prompt" id="typed" data-text="ls ./library --latest">$ ls ./library --latest</p>
+    <h1>{{ site.welcome_title }}</h1>
+    <p class="lead">{{ site.welcome_text }}</p>
+    <form class="search" action="{{ url_for('browse') }}" method="get" role="search">
+      <span class="search-ico">{{ icon('search') }}</span>
+      <input type="search" name="q" placeholder="Search files, apps, tools..." aria-label="Search files" maxlength="100" autocomplete="off">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Categories</h2>
+  <div class="cats">
+    {% for c in CATEGORIES %}
+    <a class="cat" href="{{ url_for('category_page', slug=c.slug) }}">
+      <span class="cat-ico">{{ icon(c.icon) }}</span>
+      <span class="cat-name">{{ c.name }}</span>
+      <span class="cat-blurb">{{ c.blurb }}</span>
+      <span class="cat-n">{{ counts.get(c.slug, 0) }} {{ 'file' if counts.get(c.slug, 0) == 1 else 'files' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="sec-row"><h2 class="sec">Latest uploads</h2><a class="more" href="{{ url_for('browse') }}">View all &rarr;</a></div>
+  <div class="list">
+    {% for f in latest %}{{ file_item(f) }}{% else %}<p class="empty">No files published yet. Check back soon.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

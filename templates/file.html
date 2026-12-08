@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ f.title }} - {{ site.site_name }}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <a href="{{ url_for('category_page', slug=f.category) }}">{{ cat_by_slug[f.category].name }}</a></nav>
+<article class="detail">
+  <h1 class="page-title">{{ f.title }}</h1>
+  {% if previewable %}
+  <div class="preview">
+    {% if is_image %}<a href="{{ url_for('media', file_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('media', file_id=f.id) }}" alt="{{ f.title }}"></a>
+    {% else %}<video controls preload="metadata" playsinline {% if f.thumb_name %}poster="{{ url_for('thumb', file_id=f.id) }}"{% endif %}><source src="{{ url_for('media', file_id=f.id) }}" type="{{ f.mime }}">Your browser cannot preview this video - use the download button.</video>{% endif %}
+  </div>
+  {% endif %}
+  <dl class="facts">
+    <div><dt>File name</dt><dd>{{ f.original_name }}</dd></div>
+    <div><dt>Category</dt><dd>{{ cat_by_slug[f.category].name }}</dd></div>
+    {% if f.version %}<div><dt>Version</dt><dd>{{ f.version }}</dd></div>{% endif %}
+    <div><dt>Size</dt><dd>{{ f.size|filesize }}</dd></div>
+    <div><dt>Uploaded</dt><dd>{{ f.created_at|dt }}</dd></div>
+    <div><dt>Downloads</dt><dd>{{ f.downloads }}</dd></div>
+    <div class="wide"><dt>SHA-256</dt><dd class="hash">{{ f.sha256 }}</dd></div>
+  </dl>
+  {% if f.description %}<h2 class="sec">Description</h2><p class="desc">{{ f.description }}</p>{% endif %}
+  <a class="btn btn-lg" href="{{ url_for('download', file_id=f.id) }}" rel="nofollow">{{ icon('download') }}<span>Download {{ f.size|filesize }}</span></a>
+  <p class="muted small">Always verify files before running them. Compare the SHA-256 above with your downloaded copy.</p>
+</article>
+{% endblock %}

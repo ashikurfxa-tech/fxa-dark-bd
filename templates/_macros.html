@@ -1,0 +1,38 @@
+{% from '_icons.html' import icon %}
+{% macro file_item(f) %}
+<article class="item">
+  <a class="item-thumb" href="{{ url_for('file_page', file_id=f.id) }}" aria-label="{{ f.title }}">
+    {% if f.thumb_name %}<img src="{{ url_for('thumb', file_id=f.id) }}" alt="" loading="lazy" width="96" height="96">
+    {% else %}{{ icon(cat_by_slug[f.category].icon) }}{% endif %}
+  </a>
+  <div class="item-body">
+    <a class="item-title" href="{{ url_for('file_page', file_id=f.id) }}">{{ f.title }}</a>
+    <div class="meta">
+      <span class="tag">{{ cat_by_slug[f.category].short }}</span>
+      {% if f.version %}<span>v{{ f.version }}</span>{% endif %}
+      <span>{{ f.size|filesize }}</span>
+      <span>{{ f.created_at|dt }}</span>
+    </div>
+    {% if f.description %}<p class="item-desc">{{ f.description }}</p>{% endif %}
+  </div>
+  <a class="btn btn-sm" href="{{ url_for('download', file_id=f.id) }}" rel="nofollow">{{ icon('download') }}<span>Get</span></a>
+</article>
+{% endmacro %}
+
+{% macro tile(f) %}
+<a class="tile" href="{{ url_for('file_page', file_id=f.id) }}">
+  {% if f.thumb_name %}<img src="{{ url_for('thumb', file_id=f.id) }}" alt="{{ f.title }}" loading="lazy" width="480" height="480">
+  {% else %}<span class="tile-ph">{{ icon(cat_by_slug[f.category].icon) }}</span>{% endif %}
+  <span class="tile-cap">{{ f.title }}<small>{{ f.size|filesize }}</small></span>
+</a>
+{% endmacro %}
+
+{% macro pager(page, pages) %}
+{% if pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+  {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ page_url(page - 1) }}">&larr; Prev</a>{% else %}<span></span>{% endif %}
+  <span class="pager-n">{{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a class="btn btn-ghost btn-sm" href="{{ page_url(page + 1) }}">Next &rarr;</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

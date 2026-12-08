@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import file_item, tile, pager with context %}
+{% block title %}{% if cat %}{{ cat_by_slug[cat].name }}{% else %}Browse{% endif %} - {{ site.site_name }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{% if cat %}{{ cat_by_slug[cat].name }}{% elif q %}Search results{% else %}All files{% endif %}</h1>
+{% if cat %}<p class="muted">{{ cat_by_slug[cat].blurb }}</p>{% endif %}
+
+<form class="filters" method="get" role="search">
+  <div class="search">
+    <span class="search-ico">{{ icon('search') }}</span>
+    <input type="search" name="q" value="{{ q }}" placeholder="Search by name..." aria-label="Search" maxlength="100">
+  </div>
+  <div class="filter-row">
+    {% if not fixed %}
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for c in CATEGORIES %}<option value="{{ c.slug }}" {{ 'selected' if cat == c.slug }}>{{ c.name }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    <select name="sort" aria-label="Sort">
+      <option value="new" {{ 'selected' if sort == 'new' }}>Newest</option>
+      <option value="old" {{ 'selected' if sort == 'old' }}>Oldest</option>
+      <option value="popular" {{ 'selected' if sort == 'popular' }}>Most downloaded</option>
+      <option value="name" {{ 'selected' if sort == 'name' }}>Name A-Z</option>
+      <option value="size" {{ 'selected' if sort == 'size' }}>Largest</option>
+    </select>
+    <button class="btn" type="submit">Apply</button>
+  </div>
+</form>
+
+<p class="muted count">{{ total }} file{{ '' if total == 1 else 's' }}</p>
+{% if cat in ('picture', 'video') %}
+<div class="grid">{% for f in files %}{{ tile(f) }}{% else %}<p class="empty">Nothing here yet.</p>{% endfor %}</div>
+{% else %}
+<div class="list">{% for f in files %}{{ file_item(f) }}{% else %}<p class="empty">Nothing found.</p>{% endfor %}</div>
+{% endif %}
+{{ pager(page, pages) }}
+{% endblock %}

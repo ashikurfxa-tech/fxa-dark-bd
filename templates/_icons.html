@@ -1,0 +1,21 @@
+{% macro icon(name) -%}
+<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'telegram' %}<path d="M21.5 3.5 2.8 10.7l5.6 2.1 2.2 6.6 3.2-4 4.8 3.6z"/><path d="m8.4 12.8 9.6-6.3"/>
+{%- elif name == 'bot' %}<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/><circle cx="12" cy="3.5" r=".8"/>
+{%- elif name == 'facebook' %}<path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V8.5a.5.5 0 0 1 .5-.5z"/>
+{%- elif name == 'youtube' %}<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>
+{%- elif name == 'whatsapp' %}<path d="M4 20l1.2-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5.5 5.5l1-1.5-2-1-1 .8c-.8-.4-1.600-1.200-2-2l.8-1-1-2z"/>
+{%- elif name == 'github' %}<path d="M9 19c-4 1.200-4-2-6-2.500m12 5v-3.500a3 3 0 0 0-.8-2.300c2.800-.3 5.800-1.400 5.800-6.200a4.800 4.800 0 0 0-1.300-3.300 4.500 4.500 0 0 0-.1-3.300s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 3.900 5.400 4.200 5.400 4.200a4.500 4.500 0 0 0-.1 3.300A4.800 4.800 0 0 0 4 10.800c0 4.800 3 5.900 5.800 6.200A3 3 0 0 0 9 19.300V22"/>
+{%- elif name == 'web' %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>
+{%- elif name == 'tools' %}<path d="M14.700 6.300a4 4 0 0 0-5 5L3.500 17.500a1.800 1.800 0 0 0 2.500 2.500l6.200-6.200a4 4 0 0 0 5-5l-2.500 2.500-2.200-.5-.5-2.200z"/>
+{%- elif name == 'apk' %}<rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M10.500 6h3M12 17.500h.01"/>
+{%- elif name == 'video' %}<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10 9 5 3-5 3z"/>
+{%- elif name == 'picture' %}<rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="m21 16-5-5-8 8"/>
+{%- elif name == 'search' %}<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/>
+{%- elif name == 'download' %}<path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 19.500h14"/>
+{%- elif name == 'close' %}<path d="M6 6l12 12M18 6 6 18"/>
+{%- elif name == 'external' %}<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+{%- else %}<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
