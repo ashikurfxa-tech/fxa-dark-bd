@@ -1,0 +1,35 @@
+{% extends 'admin/admin_base.html' %}
+{% from '_macros.html' import pager with context %}
+{% block title %}Files{% endblock %}
+{% block content %}
+<div class="sec-row"><h1 class="page-title">Files <small>({{ total }})</small></h1><a class="btn btn-sm" href="{{ url_for('admin.file_new') }}">+ Upload</a></div>
+<form class="filters" method="get">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="Search..." aria-label="Search"></div>
+  <div class="filter-row">
+    <select name="category" aria-label="Category"><option value="">All categories</option>{% for c in CATEGORIES %}<option value="{{ c.slug }}" {{ 'selected' if cat == c.slug }}>{{ c.short }}</option>{% endfor %}</select>
+    <select name="status" aria-label="Status"><option value="">Any status</option><option value="published" {{ 'selected' if status == 'published' }}>Published</option><option value="draft" {{ 'selected' if status == 'draft' }}>Draft</option></select>
+    <button class="btn btn-sm" type="submit">Filter</button>
+  </div>
+</form>
+<div class="rows">
+{% for f in files %}
+<div class="row">
+  <div class="row-main">
+    <a class="item-title" href="{{ url_for('admin.file_edit', fid=f.id) }}">{{ f.title }}</a>
+    <div class="meta">
+      <span class="tag {{ 'on' if f.published else 'off' }}">{{ 'LIVE' if f.published else 'DRAFT' }}</span>
+      <span>{{ cat_by_slug[f.category].short }}</span>{% if f.version %}<span>v{{ f.version }}</span>{% endif %}
+      <span>{{ f.size|filesize }}</span><span>{{ f.downloads }} dl</span>
+      <span class="scan {{ f.scan_status }}">scan: {{ f.scan_status }}</span>
+    </div>
+  </div>
+  <div class="row-actions">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.file_edit', fid=f.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('admin.file_toggle', fid=f.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-sm" type="submit">{{ 'Unpublish' if f.published else 'Publish' }}</button></form>
+    <form method="post" action="{{ url_for('admin.file_delete', fid=f.id) }}" data-confirm="Delete '{{ f.title }}' permanently? The stored file is removed too."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
+  </div>
+</div>
+{% else %}<p class="empty">No files match.</p>{% endfor %}
+</div>
+{{ pager(page, pages) }}
+{% endblock %}

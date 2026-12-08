@@ -1,0 +1,32 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1 class="page-title">Settings</h1>
+
+<h2 class="sec">Homepage profile image</h2>
+<div class="profile-edit">
+  <img src="{{ url_for('profile_image') }}?v={{ site.profile_version }}" alt="Current profile image" width="140" height="140">
+  <form method="post" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="profile_image">
+    <label>Upload new image (JPG / PNG / WEBP)<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label>
+    <button class="btn" type="submit">Replace image</button>
+  </form>
+  {% if site.profile_image %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="reset_image"><button class="btn btn-ghost btn-sm" type="submit">Reset to bundled default</button></form>
+  {% endif %}
+</div>
+
+<h2 class="sec">Site text &amp; limits</h2>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Site name<input name="site_name" value="{{ site.site_name }}" maxlength="60" required></label>
+  <label>Tagline<input name="tagline" value="{{ site.tagline }}" maxlength="80"></label>
+  <label>Welcome title<input name="welcome_title" value="{{ site.welcome_title }}" maxlength="80"></label>
+  <label>Welcome text<textarea name="welcome_text" rows="3" maxlength="400">{{ site.welcome_text }}</textarea></label>
+  <label>Footer text<input name="footer_text" value="{{ site.footer_text }}" maxlength="120"></label>
+  <label>Max upload size (MB) <small>server hard limit: {{ hard_mb }} MB</small><input name="max_upload_mb" type="number" min="1" max="{{ hard_mb }}" value="{{ site.max_upload_mb }}" required></label>
+  <label>Files per page<input name="per_page" type="number" min="4" max="60" value="{{ site.per_page }}" required></label>
+  <button class="btn btn-lg" type="submit">Save settings</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+<div class="stats">
+  <div class="stat"><b>{{ stats.total }}</b><span>Files</span></div>
+  <div class="stat"><b>{{ stats.pub }}</b><span>Published</span></div>
+  <div class="stat"><b>{{ stats.dl }}</b><span>Downloads</span></div>
+  <div class="stat"><b>{{ last7 }}</b><span>Last 7 days</span></div>
+  <div class="stat"><b>{{ stats.bytes|filesize }}</b><span>Stored</span></div>
+</div>
+
+<h2 class="sec">Downloads - last 14 days</h2>
+<svg class="chart" viewBox="0 0 280 90" role="img" aria-label="Downloads per day">
+  {% for b in bars %}
+  <rect x="{{ loop.index0 * 20 + 3 }}" y="{{ 70 - b.h * 0.6 }}" width="14" height="{{ b.h * 0.6 }}" fill="currentColor"><title>{{ b.day }}: {{ b.n }}</title></rect>
+  {% if loop.index0 % 2 == 0 %}<text x="{{ loop.index0 * 20 + 10 }}" y="84" text-anchor="middle">{{ b.day }}</text>{% endif %}
+  {% endfor %}
+</svg>
+
+<div class="two">
+  <section>
+    <h2 class="sec">Top files</h2>
+    <table class="tbl"><tbody>
+    {% for t in top %}<tr><td><a href="{{ url_for('admin.file_edit', fid=t.id) }}">{{ t.title }}</a></td><td class="r">{{ t.downloads }}</td></tr>{% else %}<tr><td class="muted">No data yet</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section>
+    <h2 class="sec">By category</h2>
+    <table class="tbl"><tbody>
+    {% for c in per_cat %}<tr><td>{{ cat_by_slug[c.category].name }}</td><td class="r">{{ c.n }} files / {{ c.dl }} dl</td></tr>{% else %}<tr><td class="muted">No data yet</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+</div>
+
+<h2 class="sec">System</h2>
+<table class="tbl"><tbody>
+  <tr><td>Storage backend</td><td class="r">{{ backend }}</td></tr>
+  <tr><td>Malware scanner</td><td class="r">{{ 'configured' if scan_on else 'NOT configured' }}</td></tr>
+  <tr><td>Server hard upload limit</td><td class="r">{{ hard_mb }} MB</td></tr>
+</tbody></table>
+{% endblock %}

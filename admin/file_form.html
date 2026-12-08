@@ -1,0 +1,27 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}{{ 'Edit file' if editing else 'Upload' }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ 'Edit file' if editing else 'Upload file' }}</h1>
+<form method="post" enctype="multipart/form-data" class="form" id="uploadForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Category
+    <select name="category" id="catSel" required>
+      <option value="">Select...</option>
+      {% for c in CATEGORIES %}<option value="{{ c.slug }}" data-exts="{{ c.exts|join(',') }}" {{ 'selected' if f.category == c.slug }}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Title / name<input name="title" required maxlength="120" value="{{ f.title or '' }}"></label>
+  <label>Version <small>(tools &amp; APKs)</small><input name="version" maxlength="40" value="{{ f.version or '' }}" placeholder="e.g. 1.4.2"></label>
+  <label>Description<textarea name="description" rows="5" maxlength="5000">{{ f.description or '' }}</textarea></label>
+  <label>{{ 'Replace file (optional)' if editing else 'File' }}
+    <input type="file" name="file" id="fileInput" {{ '' if editing else 'required' }}>
+    <small id="extHint" class="muted">Max {{ max_mb }} MB. Allowed types depend on the category.</small>
+  </label>
+  {% if editing %}<p class="muted small">Current: {{ row.original_name }} ({{ row.size|filesize }}) - scan: {{ row.scan_status }}<br>SHA-256: <span class="hash">{{ row.sha256 }}</span>
+    {% if row.sha256 %}<br><a href="https://www.virustotal.com/gui/file/{{ row.sha256 }}" target="_blank" rel="noopener noreferrer">Check hash on VirusTotal</a>{% endif %}</p>{% endif %}
+  <label class="check"><input type="checkbox" name="published" value="1" {{ 'checked' if f.published|string in ('1', 'True') }}> Published (visible to visitors)</label>
+  <div class="progress" id="progress" hidden><meter id="bar" min="0" max="100" value="0"></meter><span id="pct">0%</span></div>
+  <p class="flash error" id="uploadErr" hidden role="alert"></p>
+  <button class="btn btn-lg" type="submit" id="submitBtn">{{ 'Save changes' if editing else 'Upload' }}</button>
+</form>
+{% endblock %}
